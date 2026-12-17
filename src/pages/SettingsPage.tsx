@@ -207,7 +207,7 @@ export const SettingsPage: React.FC = () => {
         if (storeResult.ok) {
           setSettings(storeResult.data);
         } else {
-          console.error("فشل جلب إعدادات المتجر:", storeResult.error);
+          console.error("فشل جلب إعدادات المتجر:", logSafe(storeResult.error));
         }
         if (maintData) {
           const normalizedMaintenance = maintData as {

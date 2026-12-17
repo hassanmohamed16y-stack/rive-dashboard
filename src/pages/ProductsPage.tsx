@@ -190,7 +190,7 @@ export const ProductsPage: React.FC = () => {
           maxPages = Math.min(serverTotalPages, 3);
           pageNum++;
         } catch (orderErr: unknown) {
-          console.warn(`فشل جلب صفحة الطلبات ${pageNum} لتوقعات المخزون:`, orderErr);
+          console.warn(`فشل جلب صفحة الطلبات ${pageNum} لتوقعات المخزون:`, logSafe(orderErr));
           break;
         }
       }
