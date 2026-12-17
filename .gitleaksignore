@@ -2,4 +2,4 @@
 # Policy: no allowlist by path or by rule in .gitleaks.toml; a new finding is triaged by a person and added HERE, never wider.
 # No secret value is written in this file (fingerprints are commit:file:rule:line). Real secrets found: none.
 # Triage of the initial import (placeholder database URLs in examples/docs and fake keys in test fixtures). One fingerprint per finding; no path or rule allowlist. Real secrets found: none.
-d1d3909e038de17ddc34e73790a7f0b4a86bb363:src/pages/SettingsPage.test.tsx:generic-api-key:192
+2d55fa356fa9a73dccded9505a46dc26e2ea4960:src/pages/SettingsPage.test.tsx:generic-api-key:192
