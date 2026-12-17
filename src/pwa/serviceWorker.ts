@@ -2,6 +2,7 @@
  * Service worker registration + messages from it (notification clicks, pushes).
  * Registered only in production builds so local development stays simple.
  */
+import { logSafe } from "../utils/logSafe";
 
 export const isServiceWorkerSupported = (): boolean => typeof window !== "undefined" && "serviceWorker" in navigator;
 
@@ -9,7 +10,7 @@ export function registerServiceWorker(): void {
   if (!isServiceWorkerSupported() || !import.meta.env.PROD) return;
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch((error) => {
-      console.warn("تعذر تسجيل service worker:", error);
+      console.warn("تعذر تسجيل service worker:", logSafe(error));
     });
   });
 }

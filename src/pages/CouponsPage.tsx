@@ -15,6 +15,7 @@ import StatusBadge from "../components/StatusBadge";
 import { useToast } from "../components/Toast";
 import { tr, locale } from "../i18n/tr";
 import { useRole } from "../context/RoleContext";
+import { logSafe } from "../utils/logSafe";
 
 export const CouponsPage: React.FC = () => {
   const { hasPermission } = useRole();
@@ -39,7 +40,7 @@ export const CouponsPage: React.FC = () => {
       const res = await getCoupons();
       setCoupons(res.coupons);
     } catch (err: unknown) {
-      console.error(err);
+      console.error(logSafe(err));
       const msg = err instanceof Error ? err.message : tr("auto.6f966b35");
       setError(msg);
       showError(msg);
@@ -60,7 +61,7 @@ export const CouponsPage: React.FC = () => {
       showSuccess(tr("auto.803c32d8", { v0: created.code }));
       setIsModalOpen(false);
     } catch (err: unknown) {
-      console.error(err);
+      console.error(logSafe(err));
       const msg = err instanceof Error ? err.message : tr("auto.2325e25b");
       showError(msg);
     } finally {
@@ -76,7 +77,7 @@ export const CouponsPage: React.FC = () => {
       setCoupons((prev) => prev.map((c) => (c.id === coupon.id ? updated : c)));
       showSuccess(newActiveState ? tr("auto.103a6a0a", { v0: coupon.code }) : tr("auto.06844547", { v0: coupon.code }));
     } catch (err: unknown) {
-      console.error(err);
+      console.error(logSafe(err));
       const msg = err instanceof Error ? err.message : tr("auto.76ab3097");
       showError(msg);
     } finally {
@@ -93,7 +94,7 @@ export const CouponsPage: React.FC = () => {
       showSuccess(tr("auto.1dac45e3", { v0: couponToDelete.code }));
       setCouponToDelete(null);
     } catch (err: unknown) {
-      console.error(err);
+      console.error(logSafe(err));
       const msg = err instanceof Error ? err.message : tr("auto.62f858da");
       showError(msg);
     } finally {
