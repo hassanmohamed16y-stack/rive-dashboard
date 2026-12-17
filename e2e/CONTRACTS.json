@@ -1,0 +1,15 @@
+{
+  "note": "Copies of contracts published by rive-backend (its contracts/ folder). contract.json = api-routes.contract.json. Each entry is the version and sha256 the Backend manifest had when the copy was taken; src/test/contractFreshness.test.ts fails when a copy differs from this manifest, and (with a Backend checkout) when the Backend has moved on.",
+  "contracts": {
+    "contract.json": {
+      "source": "api-routes.contract.json",
+      "version": 21,
+      "sha256": "7a4ee7b2a6f37d52cc5dc4bc6287302f7827f0ed02598b5efd79944e21891731"
+    },
+    "admin-semantics.contract.json": {
+      "source": "admin-semantics.contract.json",
+      "version": 1,
+      "sha256": "5207ea1ae9b4bec7b89eb2b24a20f6dfdef2c352d21441ce5d87cdc881807a43"
+    }
+  }
+}

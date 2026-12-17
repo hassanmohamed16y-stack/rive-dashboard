@@ -1,0 +1,49 @@
+/* Print / PDF report window (exportToPDF). A same-origin stylesheet instead of inline <style> and
+   style="" attributes, so the report also works under the admin Content-Security-Policy. */
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  padding: 24px;
+  color: #0f172a;
+  direction: rtl;
+}
+.header {
+  margin-bottom: 24px;
+  border-bottom: 2px solid #6366f1;
+  padding-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.header h1 {
+  margin: 0;
+  font-size: 20px;
+  color: #4f46e5;
+}
+.header p {
+  margin: 4px 0 0 0;
+  font-size: 12px;
+  color: #64748b;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+th {
+  padding: 10px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  font-weight: bold;
+  text-align: right;
+}
+td {
+  padding: 8px 10px;
+  border: 1px solid #e2e8f0;
+  text-align: right;
+}
+tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+@media print {
+  body { padding: 0; }
+}

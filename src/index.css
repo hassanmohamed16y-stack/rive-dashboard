@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+
+  --color-charcoal: #5A3E2B;
+  --color-primary: #5A3E2B;
+  --color-ivory: #FBF3EC;
+  --color-surface: #FFFBF7;
+  --color-gold: #C9A27E;
+  --color-gold-deep: #A67C52;
+  --color-gold-light: #F5EBE1;
+  --color-warm-gray: #786556;
+  --color-sage: #5E8C6A;
+  --color-amber-gold: #C99A2E;
+  --color-burgundy: #A94438;
+  --color-shipped-blue: #5B7A94;
+
+  /* رمادي دافئ بدل الأزرق المائل (slate) ليتماشى مع ألوان البراند في الوضعين */
+  --color-slate-50: #FBF7F3;
+  --color-slate-100: #F5EDE5;
+  --color-slate-200: #EADFD3;
+  --color-slate-300: #D9C9BA;
+  --color-slate-400: #B3A294;
+  --color-slate-500: #786556;
+  --color-slate-600: #6B5A4C;
+  --color-slate-700: #4E4036;
+  --color-slate-800: #3A2F27;
+  --color-slate-900: #27201B;
+  --color-slate-950: #1C1714;
+
+  --shadow-soft: 0 8px 30px rgba(120, 85, 55, 0.08);
+  --shadow-active-pill: 0 4px 14px rgba(201, 162, 126, 0.35);
+  --radius-card: 1.5rem;
+  --radius-sidebar: 1.75rem;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --charcoal: #5A3E2B;
+  --ivory: #FBF3EC;
+  --surface: #FFFBF7;
+  --gold: #C9A27E;
+  --gold-deep: #A67C52;
+  --warm-gray: #786556;
+  --sage: #5E8C6A;
+  --amber-gold: #C99A2E;
+  --burgundy: #A94438;
+  --shipped-blue: #5B7A94;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body, 'Inter', sans-serif);
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-heading, 'Playfair Display', serif);
+  }
+
+  .dark body {
+    background-color: #1C1714;
+    color: #F3EDE7;
+  }
+}
+
+/* عناصر بخلفية فاتحة بدون نسخة داكنة: نعطيها لون داكن دافئ في الوضع الداكن */
+.dark .bg-white:not([class*="dark:bg"]),
+.dark .bg-surface:not([class*="dark:bg"]),
+.dark .bg-ivory:not([class*="dark:bg"]),
+.dark .bg-gold-light:not([class*="dark:bg"]) {
+  background-color: #27201B;
+}
+.dark .text-charcoal:not([class*="dark:text"]),
+.dark .text-primary:not([class*="dark:text"]) {
+  color: #F3EDE7;
+}
+.dark .text-warm-gray:not([class*="dark:text"]) {
+  color: #B3A294;
+}
+
+/* Soft Lorien card look */
+.card-soft {
+  background-color: var(--color-surface);
+  border: 1px solid rgba(201, 162, 126, 0.15);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+}
+
+.dark .card-soft {
+  background-color: #27201B;
+  border-color: rgba(201, 162, 126, 0.1);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Base button helper components */
+.btn-primary {
+  background: linear-gradient(135deg, #D9B99A 0%, #C9A27E 100%);
+  color: #FFFFFF;
+  border-radius: 9999px;
+  padding: 0.5rem 1.25rem;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(201, 162, 126, 0.35);
+  transition: all 0.2s ease-in-out;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #C9A27E 0%, #B88E6B 100%);
+  box-shadow: 0 6px 18px rgba(201, 162, 126, 0.45);
+}
+
+.btn-secondary {
+  background-color: var(--color-surface);
+  border: 1px solid rgba(201, 162, 126, 0.4);
+  color: var(--color-charcoal);
+  border-radius: 9999px;
+  padding: 0.5rem 1.25rem;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+}
+.btn-secondary:hover {
+  background-color: #F5EBE1;
+}
+
+.dark .btn-secondary {
+  background-color: #2A221C;
+  border-color: rgba(201, 162, 126, 0.3);
+  color: #F3EDE7;
+}
+.dark .btn-secondary:hover {
+  background-color: #342B23;
+}
+
+.btn-text {
+  background-color: transparent;
+  color: var(--color-charcoal);
+  padding: 0.5rem 0.75rem;
+  font-weight: 500;
+  transition: color 0.2s ease-in-out;
+}
+.btn-text:hover {
+  color: var(--color-gold-deep);
+}
+.dark .btn-text {
+  color: #F3EDE7;
+}
+.dark .btn-text:hover {
+  color: #C9A27E;
+}
+
+/* Dark-mode fallbacks for status chips that only had light colours */
+.dark .text-burgundy:not([class*="dark:text"]),
+.dark .text-\[\#A94438\]:not([class*="dark:text"]) { color: #E58A7E; }
+.dark .bg-emerald-50:not([class*="dark:bg"]) { background-color: rgba(16, 185, 129, 0.14); }
+.dark .text-emerald-700:not([class*="dark:text"]),
+.dark .text-emerald-600:not([class*="dark:text"]) { color: #6EE7B7; }
+.dark .bg-amber-50:not([class*="dark:bg"]) { background-color: rgba(245, 158, 11, 0.14); }
+.dark .text-amber-700:not([class*="dark:text"]) { color: #FBBF24; }
+.dark .bg-red-50:not([class*="dark:bg"]) { background-color: rgba(220, 38, 38, 0.16); }
+.dark .text-red-700:not([class*="dark:text"]),
+.dark .text-red-600:not([class*="dark:text"]) { color: #FCA5A5; }
+.dark .bg-blue-50:not([class*="dark:bg"]) { background-color: rgba(59, 130, 246, 0.14); }
+.dark .text-blue-700:not([class*="dark:text"]) { color: #93C5FD; }
+.dark input[type="checkbox"] { accent-color: #C9A27E; color-scheme: dark; }
+
+/* Native date/time pickers render their placeholder letters reversed under RTL on mobile Chrome */
+input[type='date'],
+input[type='datetime-local'],
+input[type='time'],
+input[type='month'] {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Hide the native (garbled on Arabic mobile) placeholder while the date is empty; DateInput shows its own */
+input.date-input-empty::-webkit-datetime-edit {
+  opacity: 0;
+}
+
+/* Make the whole field tappable: stretch the (invisible) native picker trigger over the input */
+input[type='date'],
+input[type='datetime-local'] {
+  position: relative;
+}
+input[type='date']::-webkit-calendar-picker-indicator,
+input[type='datetime-local']::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Print layout of the statistics page. Lives here, not in a <style> tag inside the page: React hoists such a tag into <head> and the
+   dashboard's Content-Security-Policy (style-src 'self') refuses inline style elements. */
+@media print {
+  aside,
+  header,
+  nav,
+  .no-print,
+  button {
+    display: none !important;
+  }
+  body {
+    background-color: white !important;
+    color: black !important;
+  }
+}
