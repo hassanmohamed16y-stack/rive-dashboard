@@ -21,9 +21,9 @@
 
 تُعد لوحة **Rive Admin** الواجهة الأمامية الإدارية الخاصة بـ **Rive Store**، حيث تتيح لفريق الإدارة، المبيعات، والمخزون متابعة وإدارة كافة العمليات اليومية.
 
-### العلاقة بين المستودعين (`rive-admin` ↔ `rive-backend`):
-- **`rive-admin` (هذا المستودع):** واجهة مستخدم إدارية (Single Page Application - SPA) متصلة بخدمات الباك إند عبر طلبات REST API.
-- **`rive-backend` (المستودع الخاص بالخدمات الخلفية):** خادم خفي مجمّع باستخدام **NestJS** و **Prisma ORM** مع قاعدة بيانات **PostgreSQL** (مستضافة على Neon) وبوابة دفع **Stripe**.
+### العلاقة بين المستودعين (`rive-dashboard` ↔ `rive-api`):
+- **`rive-dashboard` (هذا المستودع):** واجهة مستخدم إدارية (Single Page Application - SPA) متصلة بخدمات الباك إند عبر طلبات REST API.
+- **`rive-api` (المستودع الخاص بالخدمات الخلفية):** خادم خفي مجمّع باستخدام **NestJS** و **Prisma ORM** مع قاعدة بيانات **PostgreSQL** (مستضافة على Neon) وبوابة دفع **Stripe**.
 - **آلية الاتصال:** يتم الاتصال بين الواجهة والباك إند عبر مسارات REST API الموثقة، مع اعتماد توكنات **JWT Bearer Tokens** الممررة في رؤوس طلبات HTTP (`Authorization: Bearer <token>`).
 
 ---
@@ -85,7 +85,7 @@ npm run dev
 
 | اسم المتغير | الوصف | مثال للقيم | إجباري؟ |
 | :--- | :--- | :--- | :--- |
-| `VITE_API_URL` | الرابط الرئيسي لخادم الباك إند (`rive-backend`) | `https://api.example.com` أو `http://localhost:3000` | **نعم** |
+| `VITE_API_URL` | الرابط الرئيسي لخادم الباك إند (`rive-api`) | `https://api.example.com` أو `http://localhost:3000` | **نعم** |
 | `VITE_LOGIN_ENDPOINT` | مسار API الخاص بتسجيل دخول الأدمن | `/api/admin/login` | **اختر اختياري** (يُستخدم الافتراضي إذا لزم) |
 
 ---
@@ -135,7 +135,7 @@ rive-dashboard/
 ## 🚢 عملية النشر (Deployment)
 
 ### النشر على منصة Railway / Vercel / Netlify
-1. قم بربط مستودع GitHub الخاص بـ `rive-admin` بإنشاء مشروع جديد على المنصة.
+1. قم بربط مستودع GitHub الخاص بـ `rive-dashboard` بإنشاء مشروع جديد على المنصة.
 2. حدد أداة التجميع: `Vite` (أو خيار Static Site / Node Build).
 3. اضبط **Build Command**: `npm run build`.
 4. اضبط **Output Directory**: `dist`.
@@ -148,7 +148,7 @@ rive-dashboard/
 
 ## 📄 تكامل الباك إند وتوثيق OpenAPI/Swagger
 
-لأي مبرمج جديد ينضم للعمل على `rive-backend` أو يتكامل مع `rive-admin`:
+لأي مبرمج جديد ينضم للعمل على `rive-api` أو يتكامل مع `rive-dashboard`:
 - **توثيق الباك إند:** يتطلب الباك إند تفعيل `@nestjs/swagger` لتقديم توثيق Swagger تفاعلي على المسار `/api/docs`.
 - **المعايير المتوقعة في استجابات الباك إند:**
   - `GET /api/orders`: إرجاع كائن `{ orders: Order[], total: number, page: number }`.
