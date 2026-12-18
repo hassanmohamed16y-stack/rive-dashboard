@@ -85,7 +85,6 @@ export const checkSystemHealth = async (): Promise<DetailedHealthStatus> => {
       backup: {
         status: "unknown",
         lastBackupAt: null,
-        provider: "Neon PostgreSQL",
         pitrEnabled: false,
         message: tr("auto.a5f23ba0"),
       },

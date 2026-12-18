@@ -48,12 +48,12 @@ describe("SystemStatusCard", () => {
     backup: {
       status: "verified",
       lastBackupAt: null,
-      provider: "Neon PostgreSQL",
+      provider: "PostgreSQL",
       pitrEnabled: true,
-      message: "النسخ الاحتياطي التلقائي PITR مفعّل بالكامل عبر Neon",
+      message: "النسخ الاحتياطي التلقائي PITR مفعّل بالكامل",
       manualVerification: {
-        dashboardUrl: "https://console.neon.tech",
-        steps: ["تسجيل الدخول لوحة Neon", "استعراض نقاط الاستعادة PITR"],
+        dashboardUrl: "https://backup.example.test/console",
+        steps: ["تسجيل الدخول إلى لوحة النسخ الاحتياطي", "استعراض نقاط الاستعادة PITR"],
       },
     },
     timestamp: "2025-05-10T12:00:00.000Z",
@@ -90,10 +90,10 @@ describe("SystemStatusCard", () => {
     expect(screen.getByText("قاعدة البيانات تعمل بمرونة عالية")).toBeInTheDocument();
     expect(screen.getByText("تأخير في استجابة بوابة الدفع")).toBeInTheDocument();
 
-    expect(screen.getByText("النسخ الاحتياطي التلقائي مفعّل عبر Neon")).toBeInTheDocument();
-    const link = screen.getByRole("link", { name: /لوحة التحكم Neon Console/i });
-    expect(link).toHaveAttribute("href", "https://console.neon.tech");
-    expect(screen.getByText("تسجيل الدخول لوحة Neon")).toBeInTheDocument();
+    expect(screen.getByText("النسخ الاحتياطي التلقائي مفعّل")).toBeInTheDocument();
+    const link = screen.getByRole("link", { name: /لوحة تحكم النسخ الاحتياطي/i });
+    expect(link).toHaveAttribute("href", "https://backup.example.test/console");
+    expect(screen.getByText("تسجيل الدخول إلى لوحة النسخ الاحتياطي")).toBeInTheDocument();
   });
 
   it("validates E.164 format and sends test whatsapp notification on form submit", async () => {

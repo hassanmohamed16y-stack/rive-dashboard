@@ -412,7 +412,9 @@ export const SystemStatusCard: React.FC = () => {
             <span>
               {backupInfo?.lastBackupAt
                 ? tr("auto.3fcf32be", { v0: formatDateDisplay(backupInfo.lastBackupAt) })
-                : tr("auto.54bb8c0e", { v0: backupInfo?.provider || "Neon PostgreSQL" })}
+                : backupInfo?.provider
+                  ? tr("auto.54bb8c0e", { v0: backupInfo.provider })
+                  : tr("auto.1f243a2c")}
             </span>
           </div>
         </div>
