@@ -44,12 +44,12 @@ describe("systemStatusApi", () => {
       backup: {
         status: "automated_pitr_active",
         lastBackupAt: null,
-        provider: "Neon PostgreSQL",
+        provider: "PostgreSQL",
         pitrEnabled: true,
-        message: "Neon automated Point-In-Time Recovery active",
+        message: "Automated Point-In-Time Recovery active",
         manualVerification: {
-          dashboardUrl: "https://console.neon.tech",
-          steps: ["Log in to Neon Console", "Check restore points"],
+          dashboardUrl: "https://backup.example.test/console",
+          steps: ["Log in to the backup console", "Check restore points"],
         },
       },
       timestamp: "2025-05-10T12:00:00.000Z",
@@ -100,7 +100,7 @@ describe("systemStatusApi", () => {
       data: {
         status: "healthy",
         services: {},
-        backup: { status: "automated_pitr_active", provider: "Neon PostgreSQL" },
+        backup: { status: "automated_pitr_active", provider: "PostgreSQL" },
         timestamp: "2026-10-11T00:00:00.000Z",
       },
     });
